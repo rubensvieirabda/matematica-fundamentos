@@ -1,0 +1,20 @@
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos temporários e de backup
+*.tmp
+*.bak
+*.log
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
