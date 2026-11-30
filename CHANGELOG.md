@@ -1,5 +1,32 @@
 # Notas de versão
 
+## [1.3.0] — 2026-11-30
+
+Atualização da vitrine do repositório: identidade visual no `README.md`, sumário completo e bibliografia pública com critérios explícitos de acesso.
+
+### Adicionado
+
+- `README.md` — cabeçalho centralizado com seis shields (versão, licença, quantidade de tópicos, data de atualização, notação e formato), sumário com links para todas as seções e tabelas de navegação para os nove documentos de conteúdo e os quatro arquivos de apoio.
+- `README.md` — seção `Referências`, dividida em acesso aberto com PDF gratuito (Um Livro Aberto/IMPA, Portal de Livros Abertos da USP, *Mathematics for Machine Learning*, LibreTexts, MIT OCW e OpenStax), acervos e catálogos (Internet Archive, IMPA Editora, OBMEP e a referência indicada de Manoel Paiva) e um mapa que liga cada tópico do repositório a uma fonte externa.
+- `README.md` — seção `Como ler`, com cinco passos da leitura das convenções até a conferência da fórmula complexa.
+
+### Alterado
+
+- `README.md` — abertura e seções `Visão geral` e `Mapa rápido` reescritas para destacar a organização por afinidade de objeto; o mapa rápido ganhou linhas para conjuntos numéricos e conjugado.
+- `README.md` — prioridade explícita entre download direto, empréstimo de acervo e catálogo pago, para não confundir "referência recomendada" com "PDF gratuito".
+
+### Validação
+
+- Os nove documentos de conteúdo (`fundamentos/`, `operacoes/`, `numeros-complexos/`) e os quatro arquivos de apoio aparecem como links no README.
+- Badges usam apenas shields.io estáticos, sem dependência de workflow ou estado remoto.
+- A cópia de *Matemática Volume Único* em site de terceiros foi identificada como tal, com aviso sobre a licença da edição.
+- `git diff --check` sem erros; links internos e externos conferidos.
+
+### Arquivos afetados
+
+- `README.md`
+- `CHANGELOG.md`
+
 ## [1.2.0] — 2026-11-30
 
 Reorganização por **afinidade de objeto**: cada operação passa a ser um documento completo, com números simples e números complexos no mesmo lugar. O tipo de número deixa de ser critério de pasta e vira seção obrigatória.
