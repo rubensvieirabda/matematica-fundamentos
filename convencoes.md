@@ -37,5 +37,6 @@ A cadeia de inclusão é $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\ma
 - Um arquivo por **objeto de estudo**. Tipo de número é seção dentro do objeto, não uma pasta separada.
 - Toda operação segue o modelo em [`templates/topico.md`](templates/topico.md): introdução, propriedades, números simples, números complexos, armadilhas, conferência e referência rápida.
 - A fórmula complexa de cada operação é a mesma usada em [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md); os arquivos de operação podem aplicá-la, mas não precisam repetir toda a derivação.
-- Referências ficam no fim do arquivo, com links quando disponíveis.
+- Referências ficam no fim do arquivo, com links quando disponíveis; a localização externa conferida é registrada em [`referencias.md`](referencias.md).
+- Conferências numéricas são reproduzidas por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py), com aritmética exata. O script verifica cálculo e fórmulas, não provas gerais.
 - `adicao` é o nome canônico da pasta; `soma` aparece como sinônimo no título e no texto.

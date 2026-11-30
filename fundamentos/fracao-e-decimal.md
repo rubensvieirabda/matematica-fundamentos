@@ -113,7 +113,7 @@ $$\frac{5}{8} \quad \text{vs.} \quad \frac{3}{5}: \qquad 5 \times 5 = 25, \quad 
 | Decimal finito → fração | Escreva sobre a potência de $10$ das casas decimais e simplifique. | $0{,}375 = \dfrac{375}{1000} = \dfrac{3}{8}$ |
 | Dízima simples → fração | Período sobre tantos $9$ quantos algarismos do período. | $0{,}\overline{3} = \dfrac{3}{9} = \dfrac{1}{3}$ |
 | Dízima composta → fração | Número completo menos a parte não periódica; denominação com um $9$ por dígito periódico e um $0$ por dígito não periódico após a vírgula. | $0{,}1\overline{6} = \dfrac{16 - 1}{90} = \dfrac{1}{6}$ |
-| Decimal → porcentagem | Multiplique por $100$. | $0{,}375 \times 100 = 37{,}5\%$ |
+| Decimal → porcentagem | Multiplique por $100$ e acrescente $\%$. | $0{,}375 = 37{,}5\%$ |
 | Porcentagem → decimal | Divida por $100$. | $15\% = 0{,}15$ |
 | Porcentagem → fração | Escreva sobre $100$ e simplifique. | $35\% = \dfrac{35}{100} = \dfrac{7}{20}$ |
 

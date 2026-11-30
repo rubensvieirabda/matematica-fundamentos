@@ -1,5 +1,37 @@
 # Notas de versão
 
+## [1.4.0] — 2026-11-30
+
+Elevação do rigor documental: localização externa com níveis de evidência e conferência automatizada de todos os exemplos numéricos.
+
+### Adicionado
+
+- `referencias.md` — complemento da bibliografia do README com três níveis de evidência (1, localizado; 2, catalogado; 3, terceiros). Registra localizações reais lidas nas fontes: sumário impresso na p. 3 do PDF de *Função Afim* (taxa de variação pp. 9, 11 e 16; função afim pp. 18, 19 e 24; domínios discretos pp. 28, 30 e 33; exercícios p. 39), sumário oficial de *Cálculo em uma Variável Complexa* (cap. 1, §§1.1–1.4) e sumário do site do *Mathematics for Machine Learning* (caps. 2, 3, 4, 5 e 7). Inclui tabela de cobertura por documento e lista explícita do que não foi ancorado.
+- `scripts/verificar_exemplos.py` — verificador sem dependências externas que percorre os nove documentos, extrai cadeias de igualdade em LaTeX e as recalcula com `fractions.Fraction`. Cadeias simbólicas ou com comentário são ignoradas e contabilizadas, nunca confundidas com falha. Há checagens explícitas para contas com `i²`, expansões, módulos ao quadrado, conjugado e uma amostragem das quatro fórmulas e das propriedades algébricas. A opção `--detalhes` lista o que foi verificado e o que foi ignorado.
+- `README.md` — nova seção `Verificação`, com o comando de execução e os limites do resultado; sétimo shield apontando para o verificador; linhas para `referencias.md` e para o script na tabela `Apoio`; ligação direta entre a seção `Referências` e o detalhamento de localização.
+
+### Alterado
+
+- `fundamentos/fracao-e-decimal.md` — correção de rigor na tabela de conversões: a notação `0,375 × 100 = 37,5%` foi substituída por `0,375 = 37,5%`, com a regra escrita como "multiplique por 100 e acrescente `%`". A forma antiga misturava a operação de conversão com uma igualdade literal falsa; o verificador apontou a divergência.
+- `convencoes.md` — referência ao arquivo de localização e ao verificador automático nas regras de estrutura dos documentos.
+- `README.md` — badge de versão atualizado para `1.4.0`.
+
+### Validação
+
+- `python scripts/verificar_exemplos.py`: 116 cadeias automáticas, 185 cadeias ignoradas (simbólicas/comentário), 13 checagens explícitas, 5 normas ao quadrado, 34 verificações de fórmulas e propriedades, **0 falhas**.
+- O verificador usa aritmética exata; nenhum exemplo numérico depende de ponto flutuante.
+- A licença do PDF de *Função Afim* foi conferida na p. i do arquivo: Creative Commons com mesma licença e sem fins comerciais.
+- Links internos do README, `referencias.md` e `convencoes.md` conferidos; `git diff --check` sem erros.
+
+### Arquivos afetados
+
+- `README.md`
+- `CHANGELOG.md`
+- `convencoes.md`
+- `referencias.md`
+- `scripts/verificar_exemplos.py`
+- `fundamentos/fracao-e-decimal.md`
+
 ## [1.3.0] — 2026-11-30
 
 Atualização da vitrine do repositório: identidade visual no `README.md`, sumário completo e bibliografia pública com critérios explícitos de acesso.

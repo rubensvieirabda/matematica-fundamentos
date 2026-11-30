@@ -4,12 +4,13 @@
 
 **Fundamentos de matemática organizados por afinidade de objeto — do $\mathbb{N}$ ao $\mathbb{C}$ sem perder a conexão entre as ideias.**
 
-[![versão 1.3.0](https://img.shields.io/badge/vers%C3%A3o-1.3.0-2f6fed?style=for-the-badge)](CHANGELOG.md)
+[![versão 1.4.0](https://img.shields.io/badge/vers%C3%A3o-1.4.0-2f6fed?style=for-the-badge)](CHANGELOG.md)
 [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f?style=for-the-badge)](LICENSE)
 [![9 tópicos](https://img.shields.io/badge/t%C3%B3picos-9-f59e0b?style=for-the-badge)](#conteúdo)
 [![atualizado em 30/11/2026](https://img.shields.io/badge/atualizado-30%2F11%2F2026-8250df?style=for-the-badge)](CHANGELOG.md)
 [![notação pt-BR](https://img.shields.io/badge/nota%C3%A7%C3%A3o-pt--BR-0e7490?style=for-the-badge)](convencoes.md)
 [![Markdown + LaTeX](https://img.shields.io/badge/Markdown%20%2B%20LaTeX-4b5563?style=for-the-badge)](convencoes.md)
+[![exemplos verificados](https://img.shields.io/badge/exemplos-verificados-2ea44f?style=for-the-badge)](scripts/verificar_exemplos.py)
 
 </div>
 
@@ -26,6 +27,7 @@ Aqui **o objeto de estudo manda**: fração, porcentagem e cada operação são 
   - [Números complexos](#números-complexos)
   - [Apoio](#apoio)
 - [Como ler](#como-ler)
+- [Verificação](#verificação)
 - [Mapa rápido](#mapa-rápido)
 - [Referências](#referências)
   - [Acesso aberto e PDF gratuito](#acesso-aberto-e-pdf-gratuito)
@@ -78,6 +80,8 @@ Roteiro de cada arquivo: `introdução → estrutura e propriedades → números
 |---|---|
 | [Convenções](convencoes.md) | Notação numérica, conjuntos, complexos e estrutura dos arquivos. |
 | [Template de tópico](templates/topico.md) | Modelo com as sete seções obrigatórias para novos documentos. |
+| [Referências com localização](referencias.md) | Níveis de evidência, capítulos e páginas conferidos — e o que ainda não foi ancorado. |
+| [Verificador de exemplos](scripts/verificar_exemplos.py) | Recálculo exato das igualdades numéricas e das quatro fórmulas complexas. |
 | [Notas de versão](CHANGELOG.md) | Histórico de mudanças do repositório. |
 | [Licença MIT](LICENSE) | Termos de uso do código e da documentação. |
 
@@ -88,6 +92,17 @@ Roteiro de cada arquivo: `introdução → estrutura e propriedades → números
 3. Dentro da operação, compare as seções "Números simples" e "Números complexos": a ideia é a mesma, muda apenas o conjunto.
 4. Confira a fórmula em [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md) e valide o resultado com a seção "Conferência".
 5. Ao escrever um tópico novo, copie [`templates/topico.md`](templates/topico.md) e mantenha as sete seções.
+
+## Verificação
+
+As contas não ficam só no papel: [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py) percorre os nove documentos, extrai cadeias de igualdade em LaTeX e as recalcula com `fractions.Fraction` — sem ponto flutuante. Cadeias simbólicas são ignoradas e contabilizadas, nunca tratadas como falha; contas com comentário ou $i^2$ escrito como potência têm checagem explícita. As quatro fórmulas complexas e algumas propriedades são ainda testadas em amostras racionais.
+
+```bash
+python scripts/verificar_exemplos.py
+python scripts/verificar_exemplos.py --detalhes
+```
+
+Na última execução: **116 cadeias automáticas**, **13 checagens explícitas**, **5 normas ao quadrado**, **34 verificações de fórmulas/propriedades** e **0 falhas**. Isso cobre aritmética e consistência interna; não substitui prova nem revisão externa. Os limites da evidência externa estão em [`referencias.md`](referencias.md).
 
 ## Mapa rápido
 
@@ -103,7 +118,7 @@ Roteiro de cada arquivo: `introdução → estrutura e propriedades → números
 
 ## Referências
 
-Critérios adotados em 30/11/2026: priorizar PDFs livremente disponíveis e portais institucionais abertos; na sequência, catálogos de obras usadas em graduação e pós-graduação. Todos os links foram consultados nessa data. A disponibilidade de leitura no Internet Archive pode variar por item.
+Critérios adotados em 30/11/2026: priorizar PDFs livremente disponíveis e portais institucionais abertos; na sequência, catálogos de obras usadas em graduação e pós-graduação. Todos os links foram consultados nessa data. A disponibilidade de leitura no Internet Archive pode variar por item. O detalhamento com capítulos, páginas e níveis de evidência está em [`referencias.md`](referencias.md).
 
 ### Acesso aberto e PDF gratuito
 
