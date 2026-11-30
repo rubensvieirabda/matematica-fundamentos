@@ -1,0 +1,41 @@
+# Convenções do repositório
+
+Aplicam-se a todos os documentos de `matematica-fundamentos`. Quando um tópico precisar de uma exceção, ele deve declará-la explicitamente.
+
+## Notação numérica
+
+- **Separador decimal é a vírgula.** Escreva `0,5`, `12,75`. Em LaTeX, use chaves para evitar espaço: `0{,}5`, `12{,}75`.
+- **Não use ponto como separador de milhar.** Escreva `1250` ou `1 250`. O ponto fica reservado para contextos de programação ou quando a fonte citada usar outro padrão.
+- **Dízimas periódicas** são indicadas com barra sobre o período: `0{,}\overline{3} = 0{,}333\ldots` e `0{,}1\overline{6} = 0{,}1666\ldots`.
+- **Igualdade exata vs. arredondamento:** use `=` para valor exato e `\approx` para aproximação. Arredonde apenas no resultado final.
+- **Divisão:** `:` em contas simples (`18 : 0,9`); `\dfrac{a}{b}` em álgebra. Escreva `a/b` somente em código ou quando a largura do documento exigir.
+- **Denominador/divisor nunca é zero.** Toda fórmula com divisão deve trazer a condição `b \ne 0` ou `c^2 + d^2 \ne 0`, conforme o caso.
+
+## Conjuntos numéricos
+
+| Notação | Conjunto |
+|---|---|
+| $\mathbb{N}$ | Naturais: $\{0,1,2,\ldots\}$ |
+| $\mathbb{N}^*$ | Naturais sem zero |
+| $\mathbb{Z}$ | Inteiros |
+| $\mathbb{Q}$ | Racionais: $\dfrac{p}{q}$, com $p,q\in\mathbb{Z}$ e $q\ne 0$ |
+| $\mathbb{R}$ | Reais |
+| $\mathbb{C}$ | Complexos: $a+bi$, com $a,b\in\mathbb{R}$ |
+
+A cadeia de inclusão é $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}$.
+
+## Números complexos
+
+- $i^2 = -1$.
+- $z = a+bi$, com $\operatorname{Re}(z)=a$ e $\operatorname{Im}(z)=b$. O valor de $\operatorname{Im}(3-2i)$ é $-2$, não $-2i$.
+- Conjugado: $\overline{z}=a-bi$.
+- Módulo: $|z|=\sqrt{a^2+b^2}$. Argumento de $z\ne 0$: ângulo $\theta$ tal que $z=|z|(\cos\theta+i\operatorname{sen}\theta)$; o argumento de $0$ não é definido.
+- Não há ordem total compatível com as operações de $\mathbb{C}$. Portanto, expressões como "$z_1>z_2$" ou "aumento de 20% de um complexo" não são definidas; compara-se apenas igualdade, módulo ou partes reais/imaginárias.
+
+## Estrutura dos documentos
+
+- Um arquivo por **objeto de estudo**. Tipo de número é seção dentro do objeto, não uma pasta separada.
+- Toda operação segue o modelo em [`templates/topico.md`](templates/topico.md): introdução, propriedades, números simples, números complexos, armadilhas, conferência e referência rápida.
+- A fórmula complexa de cada operação é a mesma usada em [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md); os arquivos de operação podem aplicá-la, mas não precisam repetir toda a derivação.
+- Referências ficam no fim do arquivo, com links quando disponíveis.
+- `adicao` é o nome canônico da pasta; `soma` aparece como sinônimo no título e no texto.

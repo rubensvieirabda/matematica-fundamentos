@@ -1,5 +1,68 @@
 # Notas de versão
 
+## [1.2.0] — 2026-11-30
+
+Reorganização por **afinidade de objeto**: cada operação passa a ser um documento completo, com números simples e números complexos no mesmo lugar. O tipo de número deixa de ser critério de pasta e vira seção obrigatória.
+
+### Adicionado
+
+- `convencoes.md` — vírgula decimal, notação de dízima, conjuntos numéricos, $i^2=-1$, conjugado, módulo, argumento e regras de estrutura dos arquivos.
+- `fundamentos/numeros-e-conjuntos.md` — cadeia $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}$, completude de $\mathbb{R}$, ausência de ordem em $\mathbb{C}$ e tabela de fechamento das quatro operações.
+- `fundamentos/proporcao-e-porcentagem.md` — parte/todo vs. parte/parte, base da porcentagem, variações sucessivas, reversão de aumento, ponto percentual e o porquê de "porcentagem de complexo" não ser definida.
+- `operacoes/adicao/adicao.md` — soma com transporte, sinais, vírgulas, MMC e soma vetorial em $\mathbb{C}$.
+- `operacoes/subtracao/subtracao.md` — empréstimo, $a-b=a+(-b)$, não comutatividade e distância $|z-w|$.
+- `operacoes/multiplicacao/multiplicacao.md` — produtos parciais, regra de sinais, casas decimais e origem do termo $-bd$ em $(a+bi)(c+di)$.
+- `numeros-complexos/definicao-e-forma.md` — $a+bi$, parte real/imaginária, conjugado, módulo, forma polar e a não ordenação de $\mathbb{C}$.
+- `numeros-complexos/operacoes.md` — quatro fórmulas consolidadas, exemplo encadeado com $z=3+2i$ e $w=1-4i$ e tabela de propriedades.
+- `templates/topico.md` — modelo único para novos tópicos, com as sete seções obrigatórias.
+
+### Alterado
+
+- `README.md` — reescrito como índice navegável por Fundamentos, Operações, Números complexos e Apoio, com mapa rápido de dúvidas.
+- `fracoes/Tabela-Fracoes.md` → `fundamentos/fracao-e-decimal.md` — título e introdução ajustados; seção de leitura de dados extraída para `proporcao-e-porcentagem.md`; acrescentado o quociente complexo $\dfrac{1+i}{2-i}=\dfrac{1+3i}{5}$ com link para a divisão.
+- `divisao/regras-metodo-da-chave-divisao.md` → `operacoes/divisao/divisao.md` — as 7 regras do método da chave preservadas e reorganizadas na seção "Números simples"; acrescentadas estrutura da operação, divisão de complexos pelo conjugado e conferência por partes reais/imaginárias.
+- `adicao` definido como nome canônico da pasta; `soma` mantido como sinônimo no título e no texto, sem duplicar diretórios.
+
+### Movido
+
+| Caminho anterior | Caminho atual |
+|---|---|
+| `fracoes/Tabela-Fracoes.md` | `fundamentos/fracao-e-decimal.md` |
+| `divisao/regras-metodo-da-chave-divisao.md` | `operacoes/divisao/divisao.md` |
+
+Os dois movimentos foram feitos com `git mv`. O Git reconheceu a renomeação de `fracoes/Tabela-Fracoes.md`; `divisao/regras-metodo-da-chave-divisao.md` foi reescrito o bastante para aparecer como exclusão+criação no diff, mas o caminho anterior permanece registrado no histórico do commit.
+
+### Removido
+
+- Diretórios `fracoes/` e `divisao/`, esvaziados pelos movimentos.
+
+### Validação
+
+- As quatro operações passaram a ter explicitamente: introdução, estrutura e propriedades, números simples, números complexos, casos especiais, conferência e referência rápida.
+- Fórmulas complexas conferidas entre os arquivos de operação e `numeros-complexos/operacoes.md`:
+  - adição: $(a+c)+(b+d)i$;
+  - subtração: $(a-c)+(b-d)i$;
+  - multiplicação: $(ac-bd)+(ad+bc)i$;
+  - divisão: $\dfrac{ac+bd}{c^2+d^2}+\dfrac{bc-ad}{c^2+d^2}i$.
+- Exemplos verificados por operação inversa: $(2+7i)-(-1+5i)=3+2i$, $(3-7i)+(-1+4i)=2-3i$, $\dfrac{14-5i}{1-4i}=2+3i$ e $(-1+2i)(1-2i)=3+4i$.
+- Convenções aplicadas em todos os arquivos: vírgula decimal, $i^2=-1$, denominador não nulo e igualdade exata vs. $\approx$.
+
+### Arquivos afetados
+
+- `README.md`
+- `CHANGELOG.md`
+- `convencoes.md`
+- `fundamentos/numeros-e-conjuntos.md`
+- `fundamentos/fracao-e-decimal.md`
+- `fundamentos/proporcao-e-porcentagem.md`
+- `operacoes/adicao/adicao.md`
+- `operacoes/subtracao/subtracao.md`
+- `operacoes/multiplicacao/multiplicacao.md`
+- `operacoes/divisao/divisao.md`
+- `numeros-complexos/definicao-e-forma.md`
+- `numeros-complexos/operacoes.md`
+- `templates/topico.md`
+
 ## [1.1.0] — 2026-11-30
 
 Revisão dos materiais de fundamentos e da skill de apoio usada na revisão. O foco foi trocar volume por precisão: menos transcrição e repetição, mais conceito, regra corrigida e conferência explícita.
@@ -17,7 +80,7 @@ Revisão dos materiais de fundamentos e da skill de apoio usada na revisão. O f
   - Aprofundada a definição de fração como número, com atenção ao denominador não nulo e à comparação com âncoras (`0`, `1/2`, `1`).
   - Equivalência justificada por $\frac{a}{b}=\frac{a\cdot k}{b\cdot k}$, com contraste explícito em relação à soma indevida acima e abaixo da barra.
   - Operações derivadas da definição: MMC para soma, parte de parte para multiplicação, inverso para divisão e produto cruzado para comparação.
-  - Critério do decimal finito (denominador irredutível com apenas $2$ e/ou $5) e conversão de dízima composta mantidos com rigor.
+  - Critério do decimal finito (denominador irredutível com apenas $2$ e/ou $5$) e conversão de dízima composta mantidos com rigor.
   - Tabela longa de 31 equivalências substituída por 12 âncoras de referência rápida.
   - Seção final de leitura de dados: proporção vs. razão, base da porcentagem, variações sucessivas, ponto percentual e arredondamento.
 

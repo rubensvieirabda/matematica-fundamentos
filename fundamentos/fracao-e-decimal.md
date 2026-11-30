@@ -1,6 +1,8 @@
-# Frações — conceito, equivalência e operações
+# Fração e decimal — conceito, equivalência e operações
 
 **Foco:** ensino básico geral. Entender o que uma fração representa antes de decorar regras. A ordem aqui é conceito → equivalência → representação → operação → consulta rápida.
+
+Para bases de porcentagem, razões e variações em relatórios, veja [Proporção e porcentagem](proporcao-e-porcentagem.md).
 
 Usa-se a vírgula como separador decimal. Dízimas periódicas são indicadas com barra sobre o período: $0{,}08\overline{3} = 0{,}08333\dots$, com repetição apenas do algarismo $3$.
 
@@ -42,7 +44,7 @@ A forma **irredutível** é obtida dividindo numerador e denominador pelo MDC. �
 
 $$\frac{18}{24} = \frac{18 \div 6}{24 \div 6} = \frac{3}{4}$$
 
-Atenção: equivalência vem de **multiplicar/dividir**, nunca de somar a mesma quantidade acima e abaixo da barra.
+Atenção: equivalência vem de **multiplicar/dividir**, nunca de somar a mesma quantidade acima e abaixo da barra. De $\dfrac{3}{4}$ para $\dfrac{4}{5}$ não há equivalência, embora tenha sido somado $1$ em cada parte.
 
 ---
 
@@ -60,6 +62,12 @@ Depois de reduzir ao irredutível:
 | $\dfrac{1}{3}$ | $3$ | $0{,}\overline{3}$ (periódica) |
 
 Porcentagem é uma fração com denominador $100$: $37{,}5\% = \dfrac{37{,}5}{100} = 0{,}375$.
+
+Se numerador e denominador são complexos, a fração continua sendo um quociente e $b\ne 0$ significa $b$ não nulo no corpo $\mathbb{C}$. Para escrever o resultado na forma $x+yi$, racionaliza-se pelo conjugado do denominador:
+
+$$\frac{1+i}{2-i}=\frac{(1+i)(2+i)}{(2-i)(2+i)}=\frac{1+3i}{5}=\frac{1}{5}+\frac{3}{5}i$$
+
+O cálculo completo está em [Divisão](../operacoes/divisao/divisao.md).
 
 ---
 
@@ -131,16 +139,6 @@ Valores mais usados, em ordem crescente:
 | $\dfrac{1}{1}$ | $1$ | $100\%$ |
 
 Acima de $100\%$: $\dfrac{5}{4} = 1{,}25 = 125\%$, $\dfrac{3}{2} = 1{,}5 = 150\%$, $\dfrac{2}{1} = 2 = 200\%$.
-
----
-
-## 7. Leitura de dados e armadilhas
-
-- **Proporção vs. razão:** $3$ respostas positivas em $5$ dá proporção $\dfrac{3}{5} = 60\%$ (parte/todo); a razão entre positivas e negativas é $3:2$ (parte/parte).
-- **Base da porcentagem:** $20\%$ de $50$ é $10$; $20\%$ de $200$ é $40$. Sem a base, o número não tem magnitude.
-- **Variações sucessivas:** multiplicam-se, não se somam. $+20\%$ seguido de $-20\%$ resulta em $1{,}20 \times 0{,}80 = 0{,}96$ (queda líquida de $4\%$).
-- **Ponto percentual vs. percentual:** de $10\%$ para $12\%$ houve $+2$ p.p., ou $+20\%$ relativo ($\dfrac{2}{10}$).
-- **Arredondamento:** use $\approx$ para dízimas e arredonde apenas no resultado final. $\dfrac{1}{3} \approx 0{,}333$, mas $0{,}\overline{3}$ é exato.
 
 ---
 
