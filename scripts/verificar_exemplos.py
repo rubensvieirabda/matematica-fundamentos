@@ -4,7 +4,8 @@ r"""Conferência numérica dos exemplos do repositório.
 Escopo (deliberadamente estreito):
   1. extrai cadeias de igualdade dos blocos LaTeX dos arquivos de fundamentos,
      operações e números complexos e as recalcula com aritmética exata;
-  2. verifica explicitamente as contas que vêm com comentário ou com `i²`;
+  2. recalcula casos explícitos mantidos no script para contas com comentário
+     ou com `i²`;
   3. amostra as quatro fórmulas consolidadas e algumas propriedades.
 
 Fora do escopo: provas gerais, afirmações textuais, localização de páginas e
@@ -219,7 +220,10 @@ def verificar_cadeias() -> tuple[list[str], list[str], list[str]]:
                 partes = subcadeia.split("=")
                 try:
                     valores = [avaliar(parte) for parte in partes]
-                except (ValueError, ZeroDivisionError) as erro:
+                except ZeroDivisionError as erro:
+                    falhas.append(f"{origem} — divisão por zero ({erro}): {subcadeia}")
+                    continue
+                except ValueError as erro:
                     ignoradas.append(f"{origem} — não numérico ({erro}): {subcadeia[:70]}")
                     continue
                 if any(valor != valores[0] for valor in valores[1:]):

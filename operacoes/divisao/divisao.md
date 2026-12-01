@@ -31,7 +31,7 @@ Em $\mathbb{Q}$, $\mathbb{R}$ e $\mathbb{C}$, o quociente é exato: $r=0$.
 
 ## 3. Números simples — método da chave
 
-Use a vírgula como separador decimal. Em toda etapa, o resto satisfaz $0\le r<\text{divisor}$.
+Use a vírgula como separador decimal. Para obter o quociente exato ou sua expansão decimal, aplique os passos a seguir aos valores absolutos do dividendo e do divisor. Se o dividendo for zero, o quociente é zero. Para os demais casos, o quociente é positivo quando os sinais são iguais e negativo quando são opostos. Em cada etapa da chave, o resto é não negativo e menor que o divisor positivo usado no cálculo.
 
 1. **Elimine as vírgulas antes de calcular.** Multiplique dividendo e divisor pela mesma potência de $10$ até o divisor ficar inteiro; ande o mesmo número de casas nos dois lados e complete com zero onde faltar casa:
 
