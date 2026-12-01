@@ -29,9 +29,18 @@ O nível descreve **o que foi verificado sobre a fonte**, não o grau de dificul
 
 ### Márcio Gomes Soares — *Cálculo em uma Variável Complexa*
 
-- [Página da obra na IMPA Editora](https://impa.br/page-livros/calculo-em-uma-variavel-complexa). Sumário oficial conferido; a editora não oferece PDF gratuito nesta página.
+- [Página da obra na IMPA Editora](https://impa.br/books/calculo-em-uma-variavel-complexa/). Sumário oficial da 6ª edição (2025, ISBN 978-85-244-0579-2) consultado. A conferência do texto e da paginação dessa edição segue pendente.
 - Localizações: capítulo 1, **Números Complexos** — §1.1 Introdução, §1.2 O corpo $\mathbb{C}$, §1.3 Representação Polar, §1.4 Exercícios. Na sequência: capítulo 2, Cálculo no Plano; capítulo 3, Funções Holomorfas; capítulo 5, Teoria de Cauchy.
 - Usado aqui para: forma $a+bi$, conjugado, módulo e argumento em [`numeros-complexos/definicao-e-forma.md`](numeros-complexos/definicao-e-forma.md); quatro operações em [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md); racionalização pelo conjugado em [`operacoes/divisao/divisao.md`](operacoes/divisao/divisao.md). Sem paginação verificada.
+
+### OpenStax — *Precalculus 2e*
+
+Seções da edição digital consultadas em 01/12/2026.
+
+| Trecho conferido | Onde se aplica neste projeto |
+|---|---|
+| [§3.1, Complex Numbers](https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers) | Forma algébrica e plano complexo na [definição](numeros-complexos/definicao-e-forma.md). Adição, subtração, multiplicação e divisão pelo conjugado no capítulo de [operações](numeros-complexos/operacoes.md). |
+| [§8.5, Polar Form of Complex Numbers](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers) | Módulo, conversão para a forma trigonométrica e regras de produto e quociente em [forma polar](numeros-complexos/definicao-e-forma.md#4-forma-polar). |
 
 ### *Mathematics for Machine Learning*
 
@@ -70,12 +79,12 @@ O nível descreve **o que foi verificado sobre a fonte**, não o grau de dificul
 | [`operacoes/subtracao/subtracao.md`](operacoes/subtracao/subtracao.md) | MML, cap. 2; *Adding It Up* (catálogo) | 1 e 2 |
 | [`operacoes/multiplicacao/multiplicacao.md`](operacoes/multiplicacao/multiplicacao.md) | MML, caps. 2–3; Brown & Churchill (referência citada no arquivo, sem paginação conferida) | 1 e 2 |
 | [`operacoes/divisao/divisao.md`](operacoes/divisao/divisao.md) | Soares, cap. 1; Brasil Escola e Mundo Educação (páginas indicadas no arquivo, não revisitadas nesta auditoria) | 1 e 2 |
-| [`numeros-complexos/definicao-e-forma.md`](numeros-complexos/definicao-e-forma.md) | Soares, §§1.1–1.3; MML, caps. 2–3; Ahlfors (catálogo) | 1 e 2 |
-| [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md) | Soares, cap. 1; MML, caps. 2–3 | 1 |
+| [`numeros-complexos/definicao-e-forma.md`](numeros-complexos/definicao-e-forma.md) | OpenStax, §§3.1 e 8.5 (texto); Soares, §§1.1–1.3 (sumário); Ahlfors (catálogo) | 1 e 2 |
+| [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md) | OpenStax, §§3.1 e 8.5 (texto); Soares, cap. 1 (sumário) | 1 |
 
 ## O que ainda não está ancorado
 
-- Nenhuma afirmação dos nove documentos foi confrontada **linha a linha** com uma edição específica. As fontes apoiam os tópicos, não cada frase.
+- A conferência direta dos capítulos de números complexos abrange os trechos da OpenStax indicados acima. A revisão linha a linha dos nove documentos segue pendente.
 - Não há paginação verificada para Rudin, Ahlfors, Apostol, Hoffman & Kunze, Brown & Churchill nem para os livros da USP listados como nível 2.
 - O PDF de *Mathematics for Machine Learning* e os PDFs da USP não tiveram o texto integral percorrido nesta revisão; apenas sumários/metadados oficiais.
 - Exemplos numéricos das quatro operações são verificados por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py), com aritmética exata: cadeias extraídas dos `.md`, checagens explícitas das contas com comentário e amostragem das quatro fórmulas. Isso cobre cálculo, não provas gerais.

@@ -1,5 +1,11 @@
 # Notas de versão
 
+## Em desenvolvimento
+
+- Classificação dos números na introdução de Números e conjuntos, com exemplos e acesso pelo README.
+- Revisão dos capítulos de complexos com referências às seções consultadas da OpenStax e ao sumário da 6ª edição de Soares.
+- Correções nas condições para argumentos de produtos e quocientes, na igualdade entre quocientes invertidos e na classificação do zero.
+
 ## [1.4.0] — 2026-11-30
 
 Elevação do rigor documental: localização externa com níveis de evidência e conferência automatizada de todos os exemplos numéricos.

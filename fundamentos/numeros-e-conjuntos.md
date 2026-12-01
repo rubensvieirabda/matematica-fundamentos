@@ -4,6 +4,22 @@
 
 ## 1. Introdução
 
+### Classificação dos números
+
+As classes abaixo identificam o conjunto mais específico da cadeia para cada exemplo. Um natural também é inteiro, racional, real e complexo.
+
+| Classe | Pertence a | Exemplos |
+|---|---|---|
+| Naturais | $\mathbb{N}$ | $0$, $5$ |
+| Inteiros que não são naturais | $\mathbb{Z}\setminus\mathbb{N}$ | $-3$ |
+| Racionais que não são inteiros | $\mathbb{Q}\setminus\mathbb{Z}$ | $\dfrac{1}{2}$, $0{,}75$ |
+| Irracionais | $\mathbb{R}\setminus\mathbb{Q}$ | $\sqrt{2}$, $\pi$ |
+| Complexos não reais | $\mathbb{C}\setminus\mathbb{R}$ | $i$, $2+3i$ |
+
+Os reais se dividem em racionais e irracionais. Entre os complexos, a parte imaginária distingue os reais ($b=0$) dos não reais ($b\ne 0$) na forma $a+bi$.
+
+### Por que ampliar os conjuntos
+
 Um conjunto numérico é um domínio com operações e propriedades. Ao ampliar o domínio, ganhamos soluções para problemas antes impossíveis:
 
 - `2 - 5` não tem solução em $\mathbb{N}$, mas tem em $\mathbb{Z}$: $-3$.
@@ -43,7 +59,7 @@ Além de ordenado, $\mathbb{R}$ é **completo**: todo subconjunto não vazio e l
 
 $$ \mathbb{C}=\{a+bi\;:\;a,b\in\mathbb{R},\ i^2=-1\} $$
 
-Os reais aparecem como $b=0$, então $\mathbb{R}\subset\mathbb{C}$. Quando $a=0$ e $b\ne 0$, dizemos que o número é puramente imaginário; o zero é o único número que é ao mesmo tempo real e puramente imaginário. Ao contrário de $\mathbb{R}$, $\mathbb{C}$ não admite uma ordem total compatível com adição e multiplicação: não faz sentido escrever $3+2i>1+i$. Veja [Definição e forma](../numeros-complexos/definicao-e-forma.md).
+Os reais aparecem como $b=0$, então $\mathbb{R}\subset\mathbb{C}$. Chamamos de puramente imaginários os complexos com $a=0$ e $b\ne 0$. Em $\mathbb{C}$, não há uma ordem total compatível com adição e multiplicação. Veja [Definição e forma](../numeros-complexos/definicao-e-forma.md).
 
 ## 3. Operações fechadas em cada conjunto
 

@@ -15,7 +15,6 @@ $$ z = a+bi,\qquad a,b\in\mathbb{R} $$
 - $\operatorname{Re}(z)=a$ é a **parte real**.
 - $\operatorname{Im}(z)=b$ é a **parte imaginária** — um número real, coeficiente de $i$. Assim, $\operatorname{Im}(3-2i)=-2$.
 - Se $b=0$, temos o real $a$. Se $a=0$ e $b\ne 0$, dizemos que $z$ é puramente imaginário.
-- $0=0+0i$ é o único número que é simultaneamente real e puramente imaginário.
 
 ## 2. Forma algébrica e plano complexo
 
@@ -62,11 +61,15 @@ A forma polar torna visível o que a forma algébrica esconde:
 
 $$ |z_1z_2|=|z_1|\,|z_2| $$
 
-Se $z_1$ e $z_2$ forem ambos não nulos, também vale:
+Para $z_2\ne 0$, vale:
+
+$$ \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|} $$
+
+Para $z_1$ e $z_2$ ambos não nulos, também valem:
 
 $$ \arg(z_1z_2)=\arg z_1+\arg z_2 \pmod{2\pi} $$
 
-$$ \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|},\qquad \arg\!\left(\frac{z_1}{z_2}\right)=\arg z_1-\arg z_2 \pmod{2\pi},\quad z_2\ne 0 $$
+$$ \arg\!\left(\frac{z_1}{z_2}\right)=\arg z_1-\arg z_2 \pmod{2\pi} $$
 
 ## 5. O que não existe em $\mathbb{C}$
 
@@ -80,7 +83,7 @@ Não há uma ordem total $\le$ em $\mathbb{C}$ que seja compatível com adição
 
 Para conferir uma conversão entre formas:
 
-1. De algébrica para polar: calcule $r=\sqrt{a^2+b^2}$ e confira $\cos\theta=a/r$, $\operatorname{sen}\theta=b/r$.
+1. De algébrica para polar, com $z\ne 0$, calcule $r=\sqrt{a^2+b^2}$ e confira $\cos\theta=a/r$, $\operatorname{sen}\theta=b/r$.
 2. De polar para algébrica: expanda $r\cos\theta + (r\operatorname{sen}\theta)i$ e verifique se os coeficientes recuperam $a$ e $b$.
 3. Conjugado: confira se $\overline{z}$ mudou apenas o sinal da parte imaginária.
 
@@ -97,6 +100,8 @@ Para conferir uma conversão entre formas:
 | Igualdade | partes reais e imaginárias iguais |
 
 ## Referências
+
+- OpenStax. *Precalculus 2e*, [§3.1](https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers) e [§8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers). Forma algébrica, plano complexo, conjugado, módulo e forma trigonométrica.
 
 - Ahlfors, L. V. *Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable*. 3ª ed. McGraw-Hill, 1979.
 - Brown, J. W., & Churchill, R. V. *Complex Variables and Applications*. 9ª ed. McGraw-Hill, 2013.

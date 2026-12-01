@@ -42,7 +42,7 @@ Aqui **o objeto de estudo manda**: fração, porcentagem e cada operação são 
 
 | Documento | O que você encontra |
 |---|---|
-| [Números e conjuntos](fundamentos/numeros-e-conjuntos.md) | De $\mathbb{N}$ a $\mathbb{C}$: inclusões, operações fechadas e a cadeia $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}$. |
+| [Números e conjuntos](fundamentos/numeros-e-conjuntos.md) | [Classificação dos números](fundamentos/numeros-e-conjuntos.md#classificação-dos-números), inclusões de $\mathbb{N}$ a $\mathbb{C}$ e operações fechadas. |
 | [Fração e decimal](fundamentos/fracao-e-decimal.md) | Definição, equivalência, MDC, dízimas e conversões. |
 | [Proporção e porcentagem](fundamentos/proporcao-e-porcentagem.md) | Parte/todo, razão, base, variações sucessivas e ponto percentual. |
 
