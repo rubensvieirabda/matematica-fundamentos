@@ -60,7 +60,11 @@ O ângulo $\theta$ é um **argumento** de $z$; é definido a menos de múltiplos
 
 A forma polar torna visível o que a forma algébrica esconde:
 
-$$ |z_1z_2|=|z_1|\,|z_2|,\qquad \arg(z_1z_2)=\arg z_1+\arg z_2 \pmod{2\pi} $$
+$$ |z_1z_2|=|z_1|\,|z_2| $$
+
+Se $z_1$ e $z_2$ forem ambos não nulos, também vale:
+
+$$ \arg(z_1z_2)=\arg z_1+\arg z_2 \pmod{2\pi} $$
 
 $$ \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|},\qquad \arg\!\left(\frac{z_1}{z_2}\right)=\arg z_1-\arg z_2 \pmod{2\pi},\quad z_2\ne 0 $$
 

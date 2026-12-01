@@ -6,11 +6,6 @@
 
 [![versão 1.4.0](https://img.shields.io/badge/vers%C3%A3o-1.4.0-2f6fed?style=for-the-badge)](CHANGELOG.md)
 [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f?style=for-the-badge)](LICENSE)
-[![9 tópicos](https://img.shields.io/badge/t%C3%B3picos-9-f59e0b?style=for-the-badge)](#conteúdo)
-[![atualizado em 30/11/2026](https://img.shields.io/badge/atualizado-30%2F11%2F2026-8250df?style=for-the-badge)](CHANGELOG.md)
-[![notação pt-BR](https://img.shields.io/badge/nota%C3%A7%C3%A3o-pt--BR-0e7490?style=for-the-badge)](convencoes.md)
-[![Markdown + LaTeX](https://img.shields.io/badge/Markdown%20%2B%20LaTeX-4b5563?style=for-the-badge)](convencoes.md)
-[![exemplos verificados](https://img.shields.io/badge/exemplos-verificados-2ea44f?style=for-the-badge)](scripts/verificar_exemplos.py)
 
 </div>
 
@@ -30,9 +25,6 @@ Aqui **o objeto de estudo manda**: fração, porcentagem e cada operação são 
 - [Verificação](#verificação)
 - [Mapa rápido](#mapa-rápido)
 - [Referências](#referências)
-  - [Acesso aberto e PDF gratuito](#acesso-aberto-e-pdf-gratuito)
-  - [Acervos e catálogos](#acervos-e-catálogos)
-  - [Referências por tópico](#referências-por-tópico)
 - [Convenções e licença](#convenções-e-licença)
 
 ## Visão geral
@@ -95,14 +87,14 @@ Roteiro de cada arquivo: `introdução → estrutura e propriedades → números
 
 ## Verificação
 
-As contas não ficam só no papel: [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py) percorre os nove documentos, extrai cadeias de igualdade em LaTeX e as recalcula com `fractions.Fraction` — sem ponto flutuante. Cadeias simbólicas são ignoradas e contabilizadas, nunca tratadas como falha; contas com comentário ou $i^2$ escrito como potência têm checagem explícita. As quatro fórmulas complexas e algumas propriedades são ainda testadas em amostras racionais.
+O [verificador](scripts/verificar_exemplos.py) extrai igualdades numéricas em LaTeX dos tópicos e as recalcula com aritmética exata. Cadeias simbólicas e sintaxe fora do escopo são contabilizadas como ignoradas. Use a opção detalhada para ver cada caso.
 
 ```bash
 python scripts/verificar_exemplos.py
 python scripts/verificar_exemplos.py --detalhes
 ```
 
-Na última execução: **116 cadeias automáticas**, **13 checagens explícitas**, **5 normas ao quadrado**, **34 verificações de fórmulas/propriedades** e **0 falhas**. Isso cobre aritmética e consistência interna; não substitui prova nem revisão externa. Os limites da evidência externa estão em [`referencias.md`](referencias.md).
+As checagens explícitas recalculam expressões mantidas no próprio script. Ao editar um exemplo correspondente no Markdown, atualize também sua expressão no verificador. O script ainda testa as fórmulas complexas em amostras racionais.
 
 ## Mapa rápido
 
@@ -118,46 +110,8 @@ Na última execução: **116 cadeias automáticas**, **13 checagens explícitas*
 
 ## Referências
 
-Critérios adotados em 30/11/2026: priorizar PDFs livremente disponíveis e portais institucionais abertos; na sequência, catálogos de obras usadas em graduação e pós-graduação. Todos os links foram consultados nessa data. A disponibilidade de leitura no Internet Archive pode variar por item. O detalhamento com capítulos, páginas e níveis de evidência está em [`referencias.md`](referencias.md).
+Consulte o [catálogo de fontes e os níveis de evidência](referencias.md).
 
-### Acesso aberto e PDF gratuito
 
-| Fonte | O que consultar | Acesso |
-|---|---|---|
-| [Um Livro Aberto de Matemática](https://umlivroaberto.impa.br/) (IMPA/OBMEP/Itaú Social) | [Função Afim](https://umlivroaberto.impa.br/producao/funcao-afim/) — proporcionalidade direta e taxa de variação; [PDF do professor](https://umlivroaberto.impa.br/wp-content/uploads/2026/09/Funcao_Afim_livro_professor.pdf) e [PDF do aluno](https://umlivroaberto.impa.br/wp-content/uploads/2026/09/Funcao_Afim_livro_estudante.pdf). [Educação Financeira](https://umlivroaberto.impa.br/producao/educacao-financeira/) — porcentagem e juros. | PDF gratuito |
-| [Portal de Livros Abertos da USP](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/category/matematica) | [Controle da variação de quantidades](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/957) — iniciação à linguagem numérica; [Introdução elementar às técnicas do cálculo diferencial e integral](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/221); [Trigonometria](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/1158). | PDF gratuito · licença Creative Commons (varia por obra) |
-| [Mathematics for Machine Learning](https://mml-book.com/) | [PDF do livro](https://mml-book.com/book/mml-book.pdf) — álgebra linear, geometria analítica, cálculo vetorial e otimização (nível de graduação avançado). | PDF gratuito |
-| [LibreTexts Mathematics](https://math.libretexts.org/) | Coleções abertas de álgebra, cálculo, estatística e análise. | HTML e PDF gratuitos |
-| [MIT OpenCourseWare — Mathematics](https://ocw.mit.edu/courses/mathematics/) | Notas de aula, listas de exercícios e provas de cursos de graduação e pós-graduação. | PDF gratuito |
-| [OpenStax — Math](https://openstax.org/subjects/math) | Livros de álgebra, pré-cálculo e cálculo com exercícios e soluções selecionadas. | PDF gratuito e leitura online |
-
-### Acervos e catálogos
-
-| Obra ou catálogo | Por que serve | Onde encontrar |
-|---|---|---|
-| Walter Rudin — *Principles of Mathematical Analysis* | Referência clássica de análise real em nível de graduação avançado. | [Internet Archive](https://archive.org/details/principlesofmath00rudi) |
-| Lars Ahlfors — *Complex Analysis* | Introdução rigorosa a funções de uma variável complexa; o capítulo 1 cobre $\mathbb{C}$, representação polar e funções analíticas. | [Internet Archive](https://archive.org/details/complexanalysisi00ahlf) |
-| Tom Apostol — *Calculus* | Cálculo com tratamento analítico, útil para conferir limites e séries. | [Internet Archive](https://archive.org/details/calculus0000apos) |
-| Hoffman e Kunze — *Linear Algebra* | Álgebra linear de nível superior, base para soma vetorial e transformações. | [Internet Archive](https://archive.org/details/linearalgebra00hoff_0) |
-| National Research Council — *Adding It Up* | Pesquisa sobre ensino e aprendizagem dos fundamentos — ajuda a explicar por que equivalência e magnitude merecem mais espaço que decorar regras. | [Internet Archive](https://archive.org/details/adding-it-up) |
-| Márcio Gomes Soares — *Cálculo em uma Variável Complexa* | O capítulo 1 trata do corpo $\mathbb{C}$ e da representação polar; o restante leva aos teoremas de Cauchy. | [IMPA Editora](https://impa.br/page-livros/calculo-em-uma-variavel-complexa) |
-| Elon Lages Lima — *Álgebra Linear* e *Análise Real, vol. 1* | Textos brasileiros de graduação, com exercícios selecionados. | [Coleção Matemática Universitária — IMPA](https://impa.br/editora/colecao-matematica-universitaria/) |
-| *Curso de Análise, vol. 1* e *Introdução à Álgebra* | Séries do IMPA voltadas à formação de pesquisadores e professores. | [Coleção Projeto Euclides — IMPA](https://impa.br/editora/projeto-euclides/) |
-| Olimpíada Brasileira de Matemática das Escolas Públicas | Provas e soluções: banco de problemas para conferência de raciocínio. | [OBMEP — provas e soluções](http://www.obmep.org.br/provas.htm) |
-| Manoel Paiva — *Matemática Volume Único* | Referência de ensino médio indicada. | [PDF hospedado por terceiros](https://pdfcoffee.com/matematica-volume-unico-manoel-paiva-ocr-pdf-free.html); verifique a licença da edição antes de reproduzir ou citar. |
-
-As coleções da IMPA Editora são catálogos de publicação, com aquisição pela loja da editora; os itens do Internet Archive podem exigir empréstimo. Para download direto e irrestrito, use as fontes da seção anterior.
-
-### Referências por tópico
-
-| Tópico daqui | Primeira leitura sugerida |
-|---|---|
-| [Números e conjuntos](fundamentos/numeros-e-conjuntos.md) | USP, [Controle da variação de quantidades](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/957); Rudin, capítulo 1. |
-| [Fração e decimal](fundamentos/fracao-e-decimal.md) | Um Livro Aberto, [Função Afim](https://umlivroaberto.impa.br/producao/funcao-afim/); USP, [Cálculo é fácil](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/496). |
-| [Proporção e porcentagem](fundamentos/proporcao-e-porcentagem.md) | Um Livro Aberto, [Educação Financeira](https://umlivroaberto.impa.br/producao/educacao-financeira/) e [Função Afim](https://umlivroaberto.impa.br/producao/funcao-afim/). |
-| [Quatro operações](operacoes/adicao/adicao.md) | [LibreTexts](https://math.libretexts.org/) e [OpenStax](https://openstax.org/subjects/math) para exercícios; Hoffman e Kunze para a estrutura algébrica. |
-| [Números complexos](numeros-complexos/definicao-e-forma.md) | *Mathematics for Machine Learning*, capítulos 2 e 3; Ahlfors, capítulo 1; Soares, capítulo 1. |
-
-## Convenções e licença
 
 Este repositório escreve $0{,}5$ com vírgula decimal, $\dfrac{a}{b}$ para álgebra e $i^2=-1$. Os detalhes estão em [`convencoes.md`](convencoes.md). Documentação e código seguem a [licença MIT](LICENSE); cada mudança é registrada no [`CHANGELOG.md`](CHANGELOG.md).
