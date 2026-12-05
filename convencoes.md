@@ -40,3 +40,12 @@ A cadeia de inclusão é $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\ma
 - Referências ficam no fim do arquivo, com links quando disponíveis; a localização externa conferida é registrada em [`referencias.md`](referencias.md).
 - Conferências numéricas são reproduzidas por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py), com aritmética exata. O script verifica cálculo e fórmulas, não provas gerais.
 - `adicao` é o nome canônico da pasta; `soma` aparece como sinônimo no título e no texto.
+
+### Artigos históricos
+
+A série [`notacao/`](notacao/da-escrita-a-notacao-cientifica.md) é uma **exceção declarada** ao modelo de operações. Ela segue [`templates/artigo-historico.md`](templates/artigo-historico.md), com cinco seções — contexto histórico, agentes, aplicações, tabela de letras e leitura guiada — e `## Referências` ao final.
+
+- **Glifos e transliterações** ficam em crase: `𐤀`, `א`, `Ш`, `mlk gbl`. Nomes de letras são escritos em português brasileiro, com AFI entre barras.
+- **Símbolos matemáticos** vão em LaTeX: `$\aleph_0$`, `$\beth_1$`, `$\Phi_B$`. O glifo `ℵ` aparece apenas quando a forma gráfica é o objeto da discussão.
+- **Escrita da direita para a esquerda:** declare se a sequência está na ordem lógica ou na ordem visual. Não confie na renderização para comunicar a direção.
+- **Fontes de nível 3** (cópias e sítios de terceiros) recebem a ressalva no rótulo do link e no catálogo [`referencias.md`](referencias.md). Elas não sustentam sozinhas uma afirmação central.

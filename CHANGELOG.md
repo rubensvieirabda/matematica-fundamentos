@@ -6,6 +6,49 @@
 - Revisão dos capítulos de complexos com referências às seções consultadas da OpenStax e ao sumário da 6ª edição de Soares.
 - Correções nas condições para argumentos de produtos e quocientes, na igualdade entre quocientes invertidos e na classificação do zero.
 
+## [1.5.0] — 2026-12-05
+
+Série de escrita e notação científica: oito documentos novos, template próprio e verificação ampliada para fórmulas simbólicas.
+
+### Adicionado
+
+- `notacao/` — hub [`da-escrita-a-notacao-cientifica.md`](notacao/da-escrita-a-notacao-cientifica.md) e sete artigos: fenício, grego, etrusco, aramaico, hebraico, cirílico e latino. Cada artigo segue `contexto histórico → agentes → aplicações → tabela de letras → leitura guiada`, com `## Referências` e navegação entre a série.
+- `notacao/` — distinção explícita entre **forma gráfica**, **valor sonoro** e **função científica**; tabelas de letras com pronúncia em português brasileiro, AFI, aplicação e período; leituras guiadas com cálculo ou escrita da direita para a esquerda.
+- `templates/artigo-historico.md` — modelo com as cinco seções da série, foco, convenção, navegação e referências.
+- `referencias.md` — seção da série de notação, com fontes oficiais, institucionais e acadêmicas classificadas por nível; inclusão de MathWorld, Bracewell/SLAC e das fontes secundárias de nível 3.
+- `scripts/verificar_exemplos.py` — cobertura de `notacao/`, checagens explícitas das contas da série, conferência de aproximações declaradas e verificação textual de fórmulas simbólicas que o avaliador aritmético não recalcula.
+
+### Alterado
+
+- `README.md` — nova seção `Escrita e notação científica`, com os oito documentos; atualização do sumário, do mapa rápido, do guia de leitura, da seção de verificação e do badge para `1.5.0`.
+- `convencoes.md` — subseção `Artigos históricos`, declarando a exceção ao modelo de operações e as regras de glifos, transliterações, AFI, símbolos matemáticos, escrita da direita para a esquerda e fontes de nível 3.
+- `referencias.md` — critério de nível 3 ampliado para incluir cópias e sítios de terceiros; cobertura por documento atualizada para os oito arquivos novos.
+- `scripts/verificar_exemplos.py` — escopo documentado, pasta `notacao/` incluída e resumo da execução com `Fórmulas textuais conferidas`.
+
+### Validação
+
+- `python scripts/verificar_exemplos.py`: 17 arquivos, 124 cadeias automáticas, 209 cadeias ignoradas (simbólicas ou com comentário), 16 checagens explícitas, 1 aproximação conferida, 6 fórmulas textuais, 5 normas ao quadrado, 34 fórmulas e propriedades, **0 falhas**.
+- Fórmula do desvio-padrão em `notacao/grego.md` restaurada com os três sinais de igual; conferência textual impede regressão.
+- Links internos e âncoras do README, `convencoes.md`, `referencias.md` e da série conferidos; nenhum parâmetro de campanha permaneceu nos novos documentos; `git diff --check` sem erros.
+- O código-fonte `remover-ao-terminar.md` foi removido após a conferência final.
+
+### Arquivos afetados
+
+- `README.md`
+- `CHANGELOG.md`
+- `convencoes.md`
+- `referencias.md`
+- `scripts/verificar_exemplos.py`
+- `templates/artigo-historico.md`
+- `notacao/da-escrita-a-notacao-cientifica.md`
+- `notacao/fenicio.md`
+- `notacao/grego.md`
+- `notacao/etrusco.md`
+- `notacao/aramaico.md`
+- `notacao/hebraico.md`
+- `notacao/cirilico.md`
+- `notacao/latino.md`
+
 ## [1.4.0] — 2026-11-30
 
 Elevação do rigor documental: localização externa com níveis de evidência e conferência automatizada de todos os exemplos numéricos.
