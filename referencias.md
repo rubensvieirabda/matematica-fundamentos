@@ -70,6 +70,21 @@ Consulta feita em 05/12/2026. A série usa fontes oficiais, institucionais e aca
 
 Cópias de terceiros usadas com ressalva: Buzug, *Computed Tomography* ([nzdr.ru](https://www.nzdr.ru/)), *Reference Grammar Russian* ([cloudfront](https://d15ormzb35khq6.cloudfront.net/)), prévia de Porten e Yardeni ([pageplace](https://api.pageplace.de/)) e o estudo de Barthélemy ([adilibre](https://assets-pub.adilibre.io/)). Todas são **nível 3**.
 
+## Logaritmos
+
+Consulta feita em 06/12/2026. A definição, as propriedades e o logaritmo complexo usam fontes abertas e a DLMF; as tábuas vêm de uma fonte de nível 3 e são recalculadas pelo verificador.
+
+| Fonte | O que foi conferido | Nível |
+|---|---|---|
+| [OpenStax — *College Algebra 2e*, §6.3](https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions) | Definição de logaritmo, conversão entre formas exponencial e logarítmica, logaritmos comum e natural | 1 |
+| [OpenStax — *College Algebra 2e*, §6.5](https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties) | Regras do produto, do quociente e da potência; expansão, condensação e mudança de base | 1 |
+| [OpenStax — *College Algebra 2e*, §6.6](https://openstax.org/books/college-algebra-2e/pages/6-6-exponential-and-logarithmic-equations) | Equações exponenciais e logarítmicas e aplicações | 1 |
+| [NIST — DLMF, §4.2](https://dlmf.nist.gov/4.2) | Definição de logaritmo, base geral, exponencial e potências; valor principal no caso complexo | 1 |
+| [MacTutor — John Napier](https://mathshistory.st-andrews.ac.uk/Biographies/Napier/), [Henry Briggs](https://mathshistory.st-andrews.ac.uk/Biographies/Briggs/) e [Jost Bürgi](https://mathshistory.st-andrews.ac.uk/Biographies/Burgi/) | Publicação de 1614, tábuas decimais de Briggs e descoberta independente de Bürgi | 2 |
+| [Só Matemática — tabela decimal](https://www.somatematica.com.br/emedio/tablog10.php) e [tabela geral](https://www.somatematica.com.br/emedio/tablog.php) | Valores numéricos das três tábuas | 3 |
+
+A fonte das tábuas é de **nível 3** e não sustenta sozinha definição ou propriedades. Os $883$ valores foram recalculados por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py) com tolerância de meia unidade da última casa.
+
 ## Fontes catalogadas — nível 2
 
 | Fonte | O que foi verificado | Uso sugerido |
@@ -104,6 +119,7 @@ Cópias de terceiros usadas com ressalva: Buzug, *Computed Tomography* ([nzdr.ru
 | [`fundamentos/numeros-e-conjuntos.md`](fundamentos/numeros-e-conjuntos.md) | USP, *Controle da variação de quantidades* (sinopse); Rudin, cap. 1 (catálogo) | 2 |
 | [`fundamentos/fracao-e-decimal.md`](fundamentos/fracao-e-decimal.md) | USP, *Cálculo é fácil* e *Introdução elementar ao cálculo* (catálogo); LibreTexts/OpenStax (portal) | 2 |
 | [`fundamentos/proporcao-e-porcentagem.md`](fundamentos/proporcao-e-porcentagem.md) | *Função Afim*, pp. 9, 11, 18, 19, 28–33; *Educação Financeira* (página) | 1 e 2 |
+| [`fundamentos/logaritmos.md`](fundamentos/logaritmos.md) | OpenStax, §§6.3, 6.5 e 6.6; DLMF, §4.2; MacTutor (Napier, Briggs, Bürgi); Só Matemática (tábuas, nível 3) | 1, 2 e 3 |
 | [`operacoes/adicao/adicao.md`](operacoes/adicao/adicao.md) | MML, cap. 2; *Adding It Up* (catálogo) | 1 e 2 |
 | [`operacoes/subtracao/subtracao.md`](operacoes/subtracao/subtracao.md) | MML, cap. 2; *Adding It Up* (catálogo) | 1 e 2 |
 | [`operacoes/multiplicacao/multiplicacao.md`](operacoes/multiplicacao/multiplicacao.md) | MML, caps. 2–3; Brown & Churchill (referência citada no arquivo, sem paginação conferida) | 1 e 2 |
@@ -121,7 +137,8 @@ Cópias de terceiros usadas com ressalva: Buzug, *Computed Tomography* ([nzdr.ru
 
 ## O que ainda não está ancorado
 
-- A conferência direta dos capítulos de números complexos abrange os trechos da OpenStax indicados acima. A revisão linha a linha dos nove documentos de matemática e dos oito documentos da série de notação segue pendente.
+- A conferência direta dos capítulos de números complexos abrange os trechos da OpenStax indicados acima. A revisão linha a linha dos dez documentos de matemática e dos oito documentos da série de notação segue pendente.
+- As tábuas de logaritmos vêm de uma fonte de **nível 3** (Só Matemática), mas os $883$ valores foram recalculados pelo verificador. A fonte não sustenta sozinha a definição nem as propriedades; para isso, o documento usa OpenStax e a DLMF.
 - A série de notação teve as citações limpas e as cópias de terceiros sinalizadas, mas a conferência página a página de cada fonte histórica não foi repetida nesta auditoria. Datas, transliterações e pronúncias seguem as fontes indicadas; divergências entre tradições foram mantidas e explicadas no texto.
 - Centipedia, The Language Atlas e Written Institute são fontes secundárias de **nível 3**. Elas contextualizam a escrita etrusca e fenícia, mas não substituem Wallace, DEAPS ou o Unicode quando o ponto é datação, forma canônica ou valor fonético.
 - Não há paginação verificada para Rudin, Ahlfors, Apostol, Hoffman & Kunze, Brown & Churchill nem para os livros da USP listados como nível 2.
@@ -168,5 +185,6 @@ As coleções da IMPA Editora são catálogos de publicação, com aquisição p
 | [Números e conjuntos](fundamentos/numeros-e-conjuntos.md) | USP, [Controle da variação de quantidades](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/957); Rudin, capítulo 1. |
 | [Fração e decimal](fundamentos/fracao-e-decimal.md) | Um Livro Aberto, [Função Afim](https://umlivroaberto.impa.br/producao/funcao-afim/); USP, [Cálculo é fácil](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/en/catalog/book/496). |
 | [Proporção e porcentagem](fundamentos/proporcao-e-porcentagem.md) | Um Livro Aberto, [Educação Financeira](https://umlivroaberto.impa.br/producao/educacao-financeira/) e [Função Afim](https://umlivroaberto.impa.br/producao/funcao-afim/). |
+| [Logaritmos](fundamentos/logaritmos.md) | OpenStax, [College Algebra 2e §6.3](https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions) e [§6.5](https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties); [DLMF §4.2](https://dlmf.nist.gov/4.2). |
 | [Quatro operações](operacoes/adicao/adicao.md) | [LibreTexts](https://math.libretexts.org/) e [OpenStax](https://openstax.org/subjects/math) para exercícios; Hoffman e Kunze para a estrutura algébrica. |
 | [Números complexos](numeros-complexos/definicao-e-forma.md) | *Mathematics for Machine Learning*, capítulos 2 e 3; Ahlfors, capítulo 1; Soares, capítulo 1. |
