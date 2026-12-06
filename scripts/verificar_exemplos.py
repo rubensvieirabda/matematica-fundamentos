@@ -3,13 +3,16 @@ r"""Conferência numérica dos exemplos do repositório.
 
 Escopo (deliberadamente estreito):
   1. extrai cadeias de igualdade dos blocos LaTeX dos arquivos de fundamentos,
-     operações e números complexos e as recalcula com aritmética exata;
+     operações, números complexos e da série de notação, e as recalcula com
+     aritmética exata;
   2. recalcula casos explícitos mantidos no script para contas com comentário
      ou com `i²`;
-  3. amostra as quatro fórmulas consolidadas e algumas propriedades.
+  3. amostra as quatro fórmulas consolidadas e algumas propriedades;
+  4. confere aproximações declaradas com tolerância explícita;
+  5. confere a presença de fórmulas simbólicas críticas, sem recalculá-las.
 
 Fora do escopo: provas gerais, afirmações textuais, localização de páginas e
-qualquer cadeia simbólica (letras, `\mathbb`, `\Rightarrow`, `\sqrt`, etc.).
+o valor de cadeias simbólicas (letras, `\mathbb`, `\Rightarrow`, `\sqrt`, etc.).
 Cadeias não numéricas são contabilizadas como "ignoradas", nunca como falha.
 
 Uso: python scripts/verificar_exemplos.py
@@ -17,6 +20,7 @@ Uso: python scripts/verificar_exemplos.py
 
 from __future__ import annotations
 
+import math
 import re
 import sys
 from fractions import Fraction
@@ -188,6 +192,7 @@ def arquivos_fonte() -> list[Path]:
         ROOT / "fundamentos",
         ROOT / "operacoes",
         ROOT / "numeros-complexos",
+        ROOT / "notacao",
     ]
     return [arquivo for pasta in pastas for arquivo in sorted(pasta.glob("**/*.md"))]
 
@@ -250,6 +255,49 @@ CHECAGENS_EXPLÍCITAS = [
     ("operacoes/multiplicacao/multiplicacao.md:39", "1.2*0.03", "0.036", "total de casas decimais"),
     ("operacoes/adicao/adicao.md:58", "(3+2*i)+(3-2*i)", "6", "z + z̄ é real"),
     ("operacoes/adicao/adicao.md:58", "(3+2*i)-(3-2*i)", "4*i", "z - z̄ é puramente imaginário"),
+    ("notacao/grego.md:76", "(2-4)*(2-4)+(4-4)*(4-4)+(6-4)*(6-4)", "8", "soma dos desvios ao quadrado"),
+    ("notacao/latino.md:29", "2*4+3", "11", "solução de 2x+3=11"),
+    ("notacao/hebraico.md:30", "10+8", "18", "numeração hebraica י״ח"),
+]
+
+# Aproximações declaradas com `\approx`: a tolerância reproduz o arredondamento do texto.
+CHECAGENS_APROXIMADAS = [
+    ("notacao/grego.md:78", "8/3", 1.63, 0.005, "desvio-padrão √(8/3) ≈ 1,63"),
+]
+
+# Fórmulas simbólicas que o avaliador aritmético não consegue recalcular.
+# A conferência garante que o bloco LaTeX não perdeu sinais de igual ou comandos.
+CHECAGENS_TEXTUAIS = [
+    (
+        "notacao/grego.md",
+        "$$\n\\sigma\n= \\sqrt{\\frac{\\sum_{i=1}^{3}(x_i-\\mu)^2}{3}}\n= \\sqrt{\\frac{(2-4)^2+(4-4)^2+(6-4)^2}{3}}\n= \\sqrt{\\frac{8}{3}}\n\\approx 1{,}63.\n$$",
+        "fórmula completa do desvio-padrão",
+    ),
+    (
+        "notacao/grego.md",
+        "5\\,\\mathrm{μm}=5\\times10^{-6}\\,\\mathrm{m}",
+        "conversão de micrômetro para metro",
+    ),
+    (
+        "notacao/hebraico.md",
+        "|\\mathbb N|=|P|=\\aleph_0",
+        "cardinalidade dos naturais e dos pares",
+    ),
+    (
+        "notacao/hebraico.md",
+        "10+8=18",
+        "numeração hebraica de י״ח",
+    ),
+    (
+        "notacao/cirilico.md",
+        "\\text{Ш}_T(t)=\\sum_{n\\in\\mathbb Z}\\delta(t-nT)",
+        "pente de Dirac de período T",
+    ),
+    (
+        "notacao/latino.md",
+        "2x+3=11",
+        "equação linear da leitura guiada",
+    ),
 ]
 
 
@@ -267,6 +315,40 @@ def verificar_explícitos() -> tuple[list[str], list[str]]:
             ok.append(f"{origem} — {expressao} = {fmt(obtido)} ({motivo})")
         else:
             falhas.append(f"{origem} — {expressao} = {fmt(obtido)}, esperado {fmt(alvo)}")
+    return ok, falhas
+
+
+def verificar_aproximacoes() -> tuple[list[str], list[str]]:
+    ok: list[str] = []
+    falhas: list[str] = []
+    for origem, expressao, esperado, tolerancia, motivo in CHECAGENS_APROXIMADAS:
+        try:
+            valor = avaliar(expressao)
+        except (ValueError, ZeroDivisionError) as erro:
+            falhas.append(f"{origem} — erro ao avaliar {expressao}: {erro}")
+            continue
+        if valor[1] != 0 or valor[0] < 0:
+            falhas.append(f"{origem} — {expressao} não é um real não negativo")
+            continue
+        obtido = math.sqrt(float(valor[0]))
+        if abs(obtido - esperado) <= tolerancia:
+            ok.append(f"{origem} — {motivo}: {obtido:.4f} (tolerância {tolerancia})")
+        else:
+            falhas.append(
+                f"{origem} — {motivo}: {obtido:.4f}, esperado {esperado} ± {tolerancia}"
+            )
+    return ok, falhas
+
+
+def verificar_formulas_textuais() -> tuple[list[str], list[str]]:
+    ok: list[str] = []
+    falhas: list[str] = []
+    for origem, trecho, motivo in CHECAGENS_TEXTUAIS:
+        texto = (ROOT / origem).read_text(encoding="utf-8")
+        if trecho in texto:
+            ok.append(f"{origem} — {motivo}")
+        else:
+            falhas.append(f"{origem} — trecho ausente ou alterado: {motivo}")
     return ok, falhas
 
 
@@ -363,14 +445,24 @@ def verificar_fórmulas() -> tuple[list[str], list[str], int]:
 def main() -> int:
     verificadas, ignoradas, falhas = verificar_cadeias()
     explícitos_ok, falhas_explícitas = verificar_explícitos()
+    aproximações_ok, falhas_aproximações = verificar_aproximacoes()
+    textuais_ok, falhas_textuais = verificar_formulas_textuais()
     normas_ok, falhas_normas = verificar_normas()
     fórmulas_ok, falhas_fórmulas, total_fórmulas = verificar_fórmulas()
-    falhas += falhas_explícitas + falhas_normas + falhas_fórmulas
+    falhas += (
+        falhas_explícitas
+        + falhas_aproximações
+        + falhas_textuais
+        + falhas_normas
+        + falhas_fórmulas
+    )
 
     print(f"Arquivos examinados: {len(arquivos_fonte())}")
     print(f"Cadeias automáticas verificadas: {len(verificadas)}")
     print(f"Cadeias ignoradas (simbólicas ou com comentário): {len(ignoradas)}")
     print(f"Checagens explícitas: {len(explícitos_ok)}")
+    print(f"Aproximações conferidas: {len(aproximações_ok)}")
+    print(f"Fórmulas textuais conferidas: {len(textuais_ok)}")
     print(f"Normas ao quadrado: {len(normas_ok)}")
     print(f"Fórmulas/propriedades: {total_fórmulas}")
     print(f"Falhas: {len(falhas)}")
@@ -381,6 +473,9 @@ def main() -> int:
             print(f"- {item}")
         print("\nCADEIAS IGNORADAS:")
         for item in ignoradas:
+            print(f"- {item}")
+        print("\nFÓRMULAS TEXTUAIS CONFERIDAS:")
+        for item in textuais_ok:
             print(f"- {item}")
 
     if falhas:
