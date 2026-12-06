@@ -6,6 +6,40 @@
 - Revisão dos capítulos de complexos com referências às seções consultadas da OpenStax e ao sumário da 6ª edição de Soares.
 - Correções nas condições para argumentos de produtos e quocientes, na igualdade entre quocientes invertidos e na classificação do zero.
 
+## [1.6.0] — 2026-12-06
+
+Logaritmos como tópico completo: definição, propriedades, caso complexo, armadilhas e três tábuas numéricas conferidas.
+
+### Adicionado
+
+- `fundamentos/logaritmos.md` — definição de $\log_b a$ como expoente, condições de base e logaritmando, propriedades operatórias, mudança de base, monotonicidade, exemplos com sinais, vírgula e frações, logaritmo complexo multivaluado com valor principal em $(-\pi,\pi]$, armadilhas, conferência e referência rápida.
+- `fundamentos/logaritmos.md` — três tábuas: $\log_{10}(n)$ para $1\le n\le99$ com seis casas; $\log_2$ a $\log_5$ para $2\le n\le99$ com quatro casas; $\log_6$ a $\log_9$ para $2\le n\le99$ com quatro casas.
+- `referencias.md` — seção de logaritmos com OpenStax §§6.3, 6.5 e 6.6, DLMF §4.2, biografias do MacTutor e a fonte de nível 3 das tábuas; cobertura por documento e mapa por tópico atualizados.
+- `convencoes.md` — regra do logaritmo complexo: multivalência, valor principal em $(-\pi,\pi]$, corte de ramo no eixo real negativo e validade da regra do produto apenas módulo $2\pi i$.
+- `scripts/verificar_exemplos.py` — recálculo dos $883$ valores das tábuas com tolerância de meia unidade da última casa e $28$ checagens de logaritmos reais e complexos, incluindo a identidade $b^{\log_b a}=a$, mudança de base e o desvio de $2\pi i$ entre $\operatorname{Log}(-1)+\operatorname{Log}(-1)$ e $\operatorname{Log}(1)$.
+
+### Alterado
+
+- `README.md` — linha de Logaritmos em Fundamentos, entrada no mapa rápido, descrição do verificador, menção às tábuas e badge para `1.6.0`.
+- `referencias.md` — contagem dos documentos de matemática atualizada para dez e ressalva explícita sobre a fonte de nível 3 das tábuas.
+
+### Validação
+
+- `python scripts/verificar_exemplos.py`: 18 arquivos, 126 cadeias automáticas, 290 cadeias ignoradas (simbólicas ou com comentário), 16 checagens explícitas, 1 aproximação conferida, 13 fórmulas textuais, 5 normas ao quadrado, 883 valores de tabela, 28 checagens de logaritmos, 34 fórmulas e propriedades, **0 falhas**.
+- Os 883 valores das tábuas foram conferidos contra $\log_b n$ com tolerância de $0{,}5\times10^{-6}$ para a tábua decimal e $0{,}5\times10^{-4}$ para as demais; nenhuma divergência.
+- O enunciado inicial de `remover-ao-terminar.md` dizia haver **5 tabelas**, mas o arquivo continha apenas **3 tábuas** de logaritmos mais as referências. O fragmento "No artigo acima..." e a lista de cinco tabelas foram descartados; o conteúdo útil foi reorganizado no artigo.
+- Links internos e âncoras do README, `convencoes.md`, `referencias.md` e do novo artigo conferidos; `git diff --check` sem erros.
+- O código-fonte `remover-ao-terminar.md` foi removido após a conferência final.
+
+### Arquivos afetados
+
+- `README.md`
+- `CHANGELOG.md`
+- `convencoes.md`
+- `referencias.md`
+- `scripts/verificar_exemplos.py`
+- `fundamentos/logaritmos.md`
+
 ## [1.5.0] — 2026-12-05
 
 Série de escrita e notação científica: oito documentos novos, template próprio e verificação ampliada para fórmulas simbólicas.

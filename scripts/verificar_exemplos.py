@@ -9,7 +9,9 @@ Escopo (deliberadamente estreito):
      ou com `i²`;
   3. amostra as quatro fórmulas consolidadas e algumas propriedades;
   4. confere aproximações declaradas com tolerância explícita;
-  5. confere a presença de fórmulas simbólicas críticas, sem recalculá-las.
+  5. confere a presença de fórmulas simbólicas críticas, sem recalculá-las;
+  6. recalcula as tábuas de logaritmos e exemplos de logaritmos reais e complexos
+     com tolerância explícita (ponto flutuante, não aritmética exata).
 
 Fora do escopo: provas gerais, afirmações textuais, localização de páginas e
 o valor de cadeias simbólicas (letras, `\mathbb`, `\Rightarrow`, `\sqrt`, etc.).
@@ -20,6 +22,7 @@ Uso: python scripts/verificar_exemplos.py
 
 from __future__ import annotations
 
+import cmath
 import math
 import re
 import sys
@@ -298,6 +301,41 @@ CHECAGENS_TEXTUAIS = [
         "2x+3=11",
         "equação linear da leitura guiada",
     ),
+    (
+        "fundamentos/logaritmos.md",
+        "b^{\\log_b a}=a",
+        "identidade fundamental do logaritmo",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\log_b(ac)=\\log_b a+\\log_b c",
+        "propriedade do produto",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\log_b\\left(\\frac{a}{c}\\right)=\\log_b a-\\log_b c",
+        "propriedade do quociente",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\log_b(a^r)=r\\log_b a",
+        "propriedade da potência",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\log_b a=\\frac{\\log_c a}{\\log_c b}",
+        "mudança de base",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\log z=\\ln r+i(\\theta+2\\pi k)",
+        "logaritmo complexo multivaluado",
+    ),
+    (
+        "fundamentos/logaritmos.md",
+        "\\operatorname{Log}z=\\ln|z|+i\\operatorname{Arg}z",
+        "valor principal do logaritmo complexo",
+    ),
 ]
 
 
@@ -375,6 +413,155 @@ def verificar_normas() -> tuple[list[str], list[str]]:
     return ok, falhas
 
 
+def verificar_tabelas() -> tuple[list[str], list[str], int]:
+    """Recalcula as tábuas de logaritmos de fundamentos/logaritmos.md."""
+    arquivo = ROOT / "fundamentos" / "logaritmos.md"
+    linhas = arquivo.read_text(encoding="utf-8").splitlines()
+    ok: list[str] = []
+    falhas: list[str] = []
+    vistos: dict[int, list[int]] = {}
+    bases: list[int] = []
+    total = 0
+
+    for numero, linha in enumerate(linhas, 1):
+        if not linha.startswith("|"):
+            bases = []
+            continue
+        celulas = [celula.strip() for celula in linha.strip().strip("|").split("|")]
+        if not celulas:
+            continue
+        cabecalhos = [
+            re.fullmatch(r"\$\\log_\{?(\d+)\}?\(n\)\$", celula)
+            for celula in celulas[1:]
+        ]
+        if cabecalhos and all(cabecalhos):
+            bases = [int(cabecalho.group(1)) for cabecalho in cabecalhos]
+            continue
+        if not bases or not celulas[0].isdigit():
+            continue
+        n = int(celulas[0])
+        valores = celulas[1:]
+        if len(valores) != len(bases):
+            falhas.append(
+                f"{arquivo.name}:{numero} — esperadas {len(bases)} colunas, "
+                f"encontradas {len(valores)}"
+            )
+            continue
+        for base, celula in zip(bases, valores):
+            if not re.fullmatch(r"\d+,\d+", celula):
+                falhas.append(
+                    f"{arquivo.name}:{numero} — valor não numérico com vírgula: {celula!r}"
+                )
+                continue
+            casas = len(celula.split(",")[1])
+            valor = float(celula.replace(",", "."))
+            exato = math.log(n, base)
+            tolerancia = 0.5 * 10 ** (-casas) + 1e-12
+            total += 1
+            vistos.setdefault(base, []).append(n)
+            if abs(valor - exato) > tolerancia:
+                falhas.append(
+                    f"{arquivo.name}:{numero} — log_{base}({n}) = {celula}, "
+                    f"esperado {exato:.{casas}f} (±{tolerancia:.1e})"
+                )
+
+    for base in (10, 2, 3, 4, 5, 6, 7, 8, 9):
+        esperado = list(range(1, 100)) if base == 10 else list(range(2, 100))
+        if vistos.get(base) != esperado:
+            falhas.append(
+                f"{arquivo.name} — tabela da base {base} incompleta ou fora de ordem"
+            )
+
+    if not falhas:
+        ok.append(f"{total} valores de tábua recalculados em 9 bases")
+    return ok, falhas, total
+
+
+def verificar_logaritmos() -> tuple[list[str], list[str]]:
+    """Confere exemplos de logaritmos reais e complexos com tolerância explícita."""
+    ok: list[str] = []
+    falhas: list[str] = []
+
+    def conferir(obtido: float, esperado: float, tolerancia: float, motivo: str) -> None:
+        if abs(obtido - esperado) <= tolerancia:
+            ok.append(f"{motivo}: {obtido:.6f}")
+        else:
+            falhas.append(
+                f"{motivo}: {obtido:.6f}, esperado {esperado:.6f} ± {tolerancia:.1e}"
+            )
+
+    conferir(math.log(8, 2), 3.0, 1e-12, "log_2 8")
+    conferir(math.log(1000, 10), 3.0, 1e-12, "log_10 1000")
+    conferir(math.log(1 / 9, 3), -2.0, 1e-12, "log_3 (1/9)")
+    conferir(math.log(0.01, 10), -2.0, 1e-12, "log_10 0,01")
+    conferir(math.log(math.sqrt(2), 2), 0.5, 1e-12, "log_2 √2")
+    conferir(math.log(1, 5), 0.0, 1e-12, "log_5 1")
+    conferir(math.log(7, 7), 1.0, 1e-12, "log_7 7")
+    conferir(3 * math.log(math.e), 3.0, 1e-12, "ln e³")
+
+    conferir(math.log(2, 10), 0.301030, 5e-7, "log_10 2")
+    conferir(math.log(3, 10), 0.477121, 5e-7, "log_10 3")
+    conferir(math.log(6, 10), 0.778151, 5e-7, "log_10 6")
+    conferir(math.log(0.5, 10), -0.301030, 5e-7, "log_10 0,5")
+    conferir(math.log(10, 2), 3.321928, 5e-7, "log_2 10")
+    conferir(math.log(20, 3), 2.726833, 5e-7, "log_3 20")
+    conferir(math.log(1.5, 10), 0.176091, 5e-7, "log_10 1,5")
+    conferir(math.log(4, 8), 2 / 3, 5e-5, "log_8 4")
+    conferir(math.log(3, 9), 0.5, 1e-12, "log_9 3")
+
+    conferir(
+        math.log(2, 10) + math.log(3, 10),
+        math.log(6, 10),
+        1e-12,
+        "log_10 2 + log_10 3 = log_10 6",
+    )
+    conferir(
+        math.log(10, 2) * math.log(2, 10),
+        1.0,
+        1e-12,
+        "log_2 10 · log_10 2 = 1",
+    )
+    if math.log(2, 10) < math.log(3, 10) < math.log(4, 10):
+        ok.append("monotonicidade: log_10 2 < log_10 3 < log_10 4")
+    else:
+        falhas.append("monotonicidade: log_10 2 < log_10 3 < log_10 4 falhou")
+
+    esperado = complex(0.5 * math.log(2), math.pi / 4)
+    if abs(cmath.log(1 + 1j) - esperado) <= 1e-12:
+        ok.append("Log(1+i) = (1/2)ln 2 + iπ/4")
+    else:
+        falhas.append(f"Log(1+i) = {cmath.log(1 + 1j)}, esperado {esperado}")
+    if abs(cmath.log(-1 + 0j) - 1j * math.pi) <= 1e-12:
+        ok.append("Log(-1) = iπ")
+    else:
+        falhas.append(f"Log(-1) = {cmath.log(-1 + 0j)}, esperado {1j * math.pi}")
+    if abs(cmath.log(1j) - 0.5j * math.pi) <= 1e-12:
+        ok.append("Log(i) = iπ/2")
+    else:
+        falhas.append(f"Log(i) = {cmath.log(1j)}, esperado {0.5j * math.pi}")
+    if abs(cmath.log(-1j) + 0.5j * math.pi) <= 1e-12:
+        ok.append("Log(-i) = -iπ/2")
+    else:
+        falhas.append(f"Log(-i) = {cmath.log(-1j)}, esperado {-0.5j * math.pi}")
+
+    for z in (1 + 1j, -1 + 0j, 2 - 3j):
+        if abs(cmath.exp(cmath.log(z)) - z) <= 1e-12:
+            ok.append(f"exp(Log({z})) = {z}")
+        else:
+            falhas.append(f"exp(Log({z})) = {cmath.exp(cmath.log(z))}, esperado {z}")
+
+    soma = cmath.log(-1 + 0j) + cmath.log(-1 + 0j)
+    produto = cmath.log((-1 + 0j) * (-1 + 0j))
+    if abs((soma - produto) - 2j * math.pi) <= 1e-12:
+        ok.append("Log(-1) + Log(-1) difere de Log(1) por 2πi")
+    else:
+        falhas.append(
+            f"Log(-1) + Log(-1) - Log(1) = {soma - produto}, esperado 2πi"
+        )
+
+    return ok, falhas
+
+
 def verificar_fórmulas() -> tuple[list[str], list[str], int]:
     amostras: Iterable[tuple[Fraction, Fraction, Fraction, Fraction]] = [
         (ZERO, ZERO, ONE, ZERO),
@@ -448,12 +635,16 @@ def main() -> int:
     aproximações_ok, falhas_aproximações = verificar_aproximacoes()
     textuais_ok, falhas_textuais = verificar_formulas_textuais()
     normas_ok, falhas_normas = verificar_normas()
+    tabelas_ok, falhas_tabelas, total_tabelas = verificar_tabelas()
+    logaritmos_ok, falhas_logaritmos = verificar_logaritmos()
     fórmulas_ok, falhas_fórmulas, total_fórmulas = verificar_fórmulas()
     falhas += (
         falhas_explícitas
         + falhas_aproximações
         + falhas_textuais
         + falhas_normas
+        + falhas_tabelas
+        + falhas_logaritmos
         + falhas_fórmulas
     )
 
@@ -464,6 +655,8 @@ def main() -> int:
     print(f"Aproximações conferidas: {len(aproximações_ok)}")
     print(f"Fórmulas textuais conferidas: {len(textuais_ok)}")
     print(f"Normas ao quadrado: {len(normas_ok)}")
+    print(f"Valores de tabela conferidos: {total_tabelas}")
+    print(f"Checagens de logaritmos: {len(logaritmos_ok)}")
     print(f"Fórmulas/propriedades: {total_fórmulas}")
     print(f"Falhas: {len(falhas)}")
 
@@ -477,6 +670,9 @@ def main() -> int:
         print("\nFÓRMULAS TEXTUAIS CONFERIDAS:")
         for item in textuais_ok:
             print(f"- {item}")
+        print("\nTÁBUAS E LOGARITMOS:")
+        for item in tabelas_ok + logaritmos_ok:
+            print(f"- {item}")
 
     if falhas:
         print("\nFALHAS:")
@@ -484,7 +680,7 @@ def main() -> int:
             print(f"- {falha}")
         return 1
 
-    print("\nOK: todos os exemplos numéricos conferidos com aritmética exata.")
+    print("\nOK: todos os exemplos numéricos conferidos (aritmética exata e tolerâncias declaradas).")
     return 0
 
 

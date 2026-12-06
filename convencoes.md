@@ -31,6 +31,7 @@ A cadeia de inclusão é $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\ma
 - Conjugado: $\overline{z}=a-bi$.
 - Módulo: $|z|=\sqrt{a^2+b^2}$. Argumento de $z\ne 0$: ângulo $\theta$ tal que $z=|z|(\cos\theta+i\operatorname{sen}\theta)$; o argumento de $0$ não é definido.
 - Não há ordem total compatível com as operações de $\mathbb{C}$. Portanto, expressões como "$z_1>z_2$" ou "aumento de 20% de um complexo" não são definidas; compara-se apenas igualdade, módulo ou partes reais/imaginárias.
+- **Logaritmo complexo:** $\log z=\ln|z|+i(\arg z+2\pi k)$, com $k\in\mathbb{Z}$, é multivaluado. O valor principal usa $\operatorname{Arg}z\in(-\pi,\pi]$ e corte de ramo no eixo real negativo; $\log(zw)=\log z+\log w$ vale apenas módulo $2\pi i$.
 
 ## Estrutura dos documentos
 
@@ -38,7 +39,7 @@ A cadeia de inclusão é $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\ma
 - Toda operação segue o modelo em [`templates/topico.md`](templates/topico.md): introdução, propriedades, números simples, números complexos, armadilhas, conferência e referência rápida.
 - A fórmula complexa de cada operação é a mesma usada em [`numeros-complexos/operacoes.md`](numeros-complexos/operacoes.md); os arquivos de operação podem aplicá-la, mas não precisam repetir toda a derivação.
 - Referências ficam no fim do arquivo, com links quando disponíveis; a localização externa conferida é registrada em [`referencias.md`](referencias.md).
-- Conferências numéricas são reproduzidas por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py), com aritmética exata. O script verifica cálculo e fórmulas, não provas gerais.
+- Conferências numéricas são reproduzidas por [`scripts/verificar_exemplos.py`](scripts/verificar_exemplos.py), com aritmética exata; as tábuas de logaritmos e os exemplos de logaritmos usam ponto flutuante com tolerância declarada. O script verifica cálculo e fórmulas, não provas gerais.
 - `adicao` é o nome canônico da pasta; `soma` aparece como sinônimo no título e no texto.
 
 ### Artigos históricos
